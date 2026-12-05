@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { codeToHtml } from "shiki";
+import { codeToHtml } from "shiki/bundle/web";
 import { CopyButton } from "@/components/copy-button";
 import { languageFromPath } from "@/lib/code-language";
 

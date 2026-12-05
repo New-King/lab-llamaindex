@@ -55,15 +55,34 @@ export function LabMobileNav() {
             />
           </Link>
 
-          <button
-            type="button"
-            onClick={() => setDrawerOpen((open) => !open)}
-            aria-label={drawerOpen ? "关闭菜单" : "打开菜单"}
-            aria-expanded={drawerOpen}
-            className="flex h-9 w-9 items-center justify-center rounded-full text-muted transition-colors hover:bg-white/80 hover:text-foreground"
-          >
-            {drawerOpen ? <IconX className="h-5 w-5" /> : <IconMenu className="h-5 w-5" />}
-          </button>
+          <div className="flex items-center gap-1">
+            {/* 原生 a 绕开 basePath：回到站点根的总入口 */}
+            <a
+              href="/"
+              aria-label="返回 Ai Lab"
+              className="flex h-9 w-9 items-center justify-center rounded-full text-muted transition duration-150 hover:-translate-x-0.5 hover:bg-black/5 hover:text-foreground"
+            >
+              <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" aria-hidden="true">
+                <path
+                  d="M19 12H5M11 6l-6 6 6 6"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </a>
+
+            <button
+              type="button"
+              onClick={() => setDrawerOpen((open) => !open)}
+              aria-label={drawerOpen ? "关闭菜单" : "打开菜单"}
+              aria-expanded={drawerOpen}
+              className="flex h-9 w-9 items-center justify-center rounded-full text-muted transition-colors hover:bg-white/80 hover:text-foreground"
+            >
+              {drawerOpen ? <IconX className="h-5 w-5" /> : <IconMenu className="h-5 w-5" />}
+            </button>
+          </div>
         </div>
 
         <nav
